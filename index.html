@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-fontsize="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="ЕГЭ Тренажёр — профильная математика и физика: теория, формулы, задачи, карточки и экзамен. Работает офлайн." />
+  <meta name="theme-color" content="#f4f6fb" />
+  <title>ЕГЭ Тренажёр — математика и физика</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Локальные шрифты Inter и JetBrains Mono (vendor/fonts) -->
+  <link rel="stylesheet" href="vendor/fonts/inter/inter.css" />
+  <link rel="stylesheet" href="vendor/fonts/jetbrains-mono/jetbrains-mono.css" />
+
+  <!-- Дизайн-система -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/topic.css" />
+  <link rel="stylesheet" href="css/reference.css" />
+
+  <!-- Формулы (KaTeX), графики (function-plot) и иконки (Lucide) — локально в vendor/. -->
+  <link rel="stylesheet" href="vendor/katex/dist/katex.min.css" />
+  <script defer src="vendor/katex/dist/katex.min.js"></script>
+  <script defer src="vendor/katex/dist/contrib/auto-render.min.js"></script>
+  <script defer src="vendor/function-plot/dist/function-plot.js"></script>
+  <script defer src="vendor/lucide/lucide.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Основная навигация"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <div class="reading-progress" id="reading-progress" aria-hidden="true"><span></span></div>
+      <main class="content" id="view" tabindex="-1">
+        <div class="skeleton-page" aria-hidden="true">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-line skeleton-line-1"></div>
+          <div class="skeleton skeleton-line skeleton-line-2"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card skeleton-card-2"></div>
+        </div>
+      </main>
+    </div>
+    <nav class="bottomnav" id="bottomnav" aria-label="Навигация"></nav>
+  </div>
+  <div class="toast-host" id="toasts" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

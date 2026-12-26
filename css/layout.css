@@ -1,0 +1,261 @@
+/* ============================================================
+   ЕГЭ Тренажёр — каркас: боковая панель, шапка, контент,
+   нижняя навигация, индикатор чтения.
+   ============================================================ */
+
+.app {
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+/* --- Боковая панель (ПК) ------------------------------------ */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid var(--border);
+  z-index: 40;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  transition: background-color var(--transition);
+}
+
+.brand:hover {
+  background: var(--surface-2);
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-math), var(--accent-physics));
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.brand-mark-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 0.74rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.brand-sub {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.sidebar .nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  padding-top: 4px;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 14px 10px 2px;
+  border-top: 1px solid var(--border);
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.offline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.sidebar-version {
+  color: var(--text-muted);
+}
+
+/* --- Основная область --------------------------------------- */
+.main {
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--header-h);
+  padding: 0 clamp(14px, 3vw, 28px);
+  background: var(--bg);
+  background: var(--topbar-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-brand {
+  display: none;
+  align-items: center;
+}
+
+.topbar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+/* --- Индикатор чтения темы ---------------------------------- */
+.reading-progress {
+  position: fixed;
+  top: var(--header-h);
+  left: var(--sidebar-w);
+  right: 0;
+  height: 3px;
+  z-index: 34;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.reading-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent-math), var(--accent-physics));
+  transition: transform 120ms linear;
+}
+
+.reading-progress.is-visible {
+  opacity: 1;
+}
+
+/* --- Контент ------------------------------------------------- */
+.content {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 34px) clamp(16px, 3vw, 32px) 76px;
+  flex: 1;
+  min-width: 0;
+}
+
+.content-wide {
+  max-width: 1260px;
+}
+
+.content:focus {
+  outline: none;
+}
+
+.content.route-anim {
+  animation: fade-up 240ms ease;
+}
+
+/* --- Нижняя навигация (телефон / планшет) -------------------- */
+.bottomnav {
+  display: none;
+}
+
+/* --- Адаптив ------------------------------------------------- */
+@media (max-width: 1024px) {
+  :root {
+    --header-h: 58px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    margin-left: 0;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .topbar-brand {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 12px;
+    gap: 6px;
+  }
+
+  .reading-progress {
+    left: 0;
+  }
+
+  .bottomnav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .content {
+    padding: 18px 14px 36px;
+  }
+}
+
+@media (max-width: 420px) {
+  .content {
+    padding: 14px 12px 32px;
+  }
+
+  .topbar {
+    padding: 0 8px;
+  }
+}

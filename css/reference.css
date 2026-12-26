@@ -1,0 +1,566 @@
+/* ============================================================
+   ЕГЭ Тренажёр — справочник: формулы, теоремы и законы,
+   таблицы и константы, глоссарий, «О проекте».
+   ============================================================ */
+
+/* --- Панель поиска и фильтров ------------------------------------ */
+.ref-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ref-toolbar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ref-toolbar-row--between {
+  justify-content: flex-end;
+}
+
+.ref-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ref-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.ref-summary {
+  margin: 10px 0 14px;
+}
+
+.ref-footnote {
+  margin: 18px 0 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* --- Справочник формул -------------------------------------------- */
+.ref-subject {
+  margin-bottom: 22px;
+}
+
+.ref-subject-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ref-subject-title {
+  font-size: 1.25rem;
+}
+
+.ref-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ref-section {
+  margin-bottom: 16px;
+}
+
+.ref-section-title {
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ref-topic {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ref-topic-summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.ref-topic-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ref-topic-summary::after {
+  content: "▾";
+  margin-left: 2px;
+  color: var(--text-muted);
+  transition: transform var(--transition);
+}
+
+.ref-topic[open] > .ref-topic-summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.ref-topic[open] > .ref-topic-summary::after {
+  transform: rotate(180deg);
+}
+
+.ref-topic-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ref-topic-count {
+  margin-left: auto;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.formula-list {
+  padding: 2px 0;
+}
+
+.formula-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.formula-card + .formula-card {
+  border-top: 1px solid var(--border);
+}
+
+.formula-card-math {
+  padding: 4px 0;
+  overflow-x: auto;
+}
+
+.formula-card-math .katex-display {
+  margin: 0;
+}
+
+.formula-card-caption {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.formula-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.formula-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.formula-card-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
+}
+
+.formula-card-topic:hover {
+  text-decoration: underline;
+}
+
+.formula-copy {
+  font-size: 0.78rem;
+}
+
+/* --- Теоремы и законы ---------------------------------------------- */
+.theorem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.theorem-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.theorem-subject-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 4px;
+  padding-left: 2px;
+}
+
+.theorem-card {
+  border-left: 4px solid var(--accent);
+}
+
+.theorem-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.theorem-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.theorem-section {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.theorem-title {
+  margin-bottom: 6px;
+  font-size: 1.02rem;
+}
+
+.theorem-statement {
+  margin-bottom: 8px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.theorem-conditions {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.theorem-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.theorem-proof-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--success);
+}
+
+/* --- Таблицы и константы -------------------------------------------- */
+.group-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.group-nav .chip {
+  cursor: pointer;
+}
+
+.data-group {
+  margin-bottom: 26px;
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.data-group-head {
+  margin-bottom: 10px;
+}
+
+.data-group-title {
+  font-size: 1.18rem;
+}
+
+.data-group-desc {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.data-table-card {
+  margin-bottom: 12px;
+}
+
+.data-table-title {
+  margin-bottom: 10px;
+  font-size: 0.98rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.data-table th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-note {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* --- Глоссарий -------------------------------------------------------- */
+.glossary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.letter-heading {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.glossary-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.glossary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+}
+
+.glossary-term {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.glossary-def {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+/* --- О проекте --------------------------------------------------------- */
+.about-hero {
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  background: var(--hero-bg);
+}
+
+.about-hero-title {
+  margin-bottom: 8px;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+}
+
+.about-hero-text {
+  max-width: 74ch;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.about-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.about-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.about-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.about-metric-icon {
+  margin-bottom: 4px;
+  color: var(--accent-strong);
+}
+
+.about-metric-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.about-metric-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.about-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  flex-shrink: 0;
+}
+
+.about-card-title {
+  font-size: 1.02rem;
+}
+
+.about-text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.about-text + .about-text {
+  margin-top: 8px;
+}
+
+.about-list {
+  list-style: disc;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.about-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+/* --- Адаптив справочника ------------------------------------------------ */
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .glossary-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formula-card-foot {
+    align-items: flex-start;
+  }
+}
+
+/* --- Печать справочника -------------------------------------------------- */
+@media print {
+  .ref-toolbar,
+  .ref-actions,
+  .group-nav,
+  .formula-copy {
+    display: none !important;
+  }
+
+  .ref-topic .formula-list {
+    display: block !important;
+  }
+
+  .ref-topic {
+    border-color: #ccc;
+  }
+
+  .formula-card,
+  .theorem-card,
+  .data-table-card,
+  .glossary-item,
+  .about-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .formula-card-foot,
+  .theorem-foot {
+    display: none;
+  }
+}
